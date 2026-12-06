@@ -61,11 +61,11 @@ func Run() {
 		mongoDbPort = "27017"
 	}
 
-	// NixOS
-	// mongoDbUri := fmt.Sprintf("mongodb://%s:%s@%s:%s/?authSource=chat", mongoDbUser, mongoDbPassword, mongoDbHost, mongoDbPort)
+	
+	mongoDbUri := fmt.Sprintf("mongodb://%s:%s@%s:%s/?authSource=chat", mongoDbUser, mongoDbPassword, mongoDbHost, mongoDbPort)
 
 	// Windows
-	mongoDbUri := fmt.Sprintf("mongodb://localhost:27017/?authSource=chat")
+	// mongoDbUri := fmt.Sprintf("mongodb://localhost:27017/?authSource=chat")
 
 	client, err := mongo.Connect(context.TODO(), options.Client().ApplyURI(mongoDbUri))
 	if err != nil {
