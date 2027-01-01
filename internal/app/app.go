@@ -6,65 +6,29 @@ import (
 	"log"
 	"log/slog"
 	"net/http"
-	"os"
+	"net/url"
 	"time"
 
+	"github.com/Leonid-Yakovlev63/cozy-chat/internal/config"
 	"github.com/Leonid-Yakovlev63/cozy-chat/internal/infrastructure/crypto"
 	jwtpkg "github.com/Leonid-Yakovlev63/cozy-chat/internal/infrastructure/jwt"
 	"github.com/Leonid-Yakovlev63/cozy-chat/internal/infrastructure/validator"
 	"github.com/Leonid-Yakovlev63/cozy-chat/internal/repository/mongorepository"
 	"github.com/Leonid-Yakovlev63/cozy-chat/internal/service"
 	"github.com/Leonid-Yakovlev63/cozy-chat/internal/transport/rest"
-	"github.com/joho/godotenv"
 	httpSwagger "github.com/swaggo/http-swagger/v2"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
-func Run() {
-
-	err := godotenv.Load()
-	if err != nil {
-		log.Fatalf("Ошибка загрузки .env")
-	}
-
-	jwtSecret := os.Getenv("JWT_SECRET")
-	if jwtSecret == "" {
-		log.Fatal("JWT_SECRET не задан в .env")
-	}
-
-	messageEncryptionKey := os.Getenv("MESSAGE_ENCRYPTION_KEY")
-	if messageEncryptionKey == "" {
-		log.Fatal("MESSAGE_ENCRYPTION_KEY не задан в .env")
-	}
-
-	messageEncryptor, err := crypto.NewMessageEncryptorFromSecret(messageEncryptionKey)
+func Run(cfg config.Config) {
+	messageEncryptor, err := crypto.NewMessageEncryptorFromSecret(cfg.MessageEncryptionKey)
 	if err != nil {
 		log.Fatalf("Ошибка инициализации шифрования сообщений: %v", err)
 	}
 
-	mongoDbHost := os.Getenv("MONGO_DB_HOST")
-	if mongoDbHost == "" {
-		log.Fatal("MONGO_DB_HOST не задан в .env")
-	}
-	mongoDbUser := os.Getenv("MONGO_DB_USER")
-	if mongoDbUser == "" {
-		log.Fatal("MONGO_DB_USER не задан в .env")
-	}
-	mongoDbPassword := os.Getenv("MONGO_DB_PASSWORD")
-	if mongoDbPassword == "" {
-		log.Fatal("MONGO_DB_PASSWORD не задан в .env")
-	}
-	mongoDbPort := os.Getenv("MONGO_DB_PORT")
-	if mongoDbPort == "" {
-		slog.Warn("Используется MONGO_DB_PORT по умолчанию: 27017")
-		mongoDbPort = "27017"
-	}
-
-	mongoDbUri := fmt.Sprintf("mongodb://%s:%s@%s:%s/?authSource=chat", mongoDbUser, mongoDbPassword, mongoDbHost, mongoDbPort)
-
-	// Windows
-	// mongoDbUri := fmt.Sprintf("mongodb://localhost:27017/?authSource=chat")
+	mongoDbUri := fmt.Sprintf("mongodb://%s@%s:%d/?authSource=chat",
+		url.UserPassword(cfg.MongoDB.User, cfg.MongoDB.Password), cfg.MongoDB.Host, cfg.MongoDB.Port)
 
 	client, err := mongo.Connect(context.TODO(), options.Client().ApplyURI(mongoDbUri))
 	if err != nil {
@@ -90,7 +54,7 @@ func Run() {
 	newsRepository := mongorepository.NewNewsRepository(db)
 
 	passwordHasher := crypto.NewBcryptHasher()
-	tokenProvider := jwtpkg.NewHMACTokenProvider(jwtSecret, 24*time.Hour)
+	tokenProvider := jwtpkg.NewHMACTokenProvider(cfg.JWTSecret, 24*time.Hour)
 
 	userService := service.NewUserService(userRepository, messageRepository, appValidator, passwordHasher)
 	authService := service.NewAuthService(userService, tokenProvider, passwordHasher)
