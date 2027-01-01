@@ -17,3 +17,15 @@ spec:
           image: {{ .Values.images.backend | quote }}
           ports:
             - containerPort: 8080
+          volumeMounts:
+            - name: config
+              mountPath: /app/config.yaml
+              subPath: config.yaml
+              readOnly: true
+      volumes:
+        - name: config
+          secret:
+            secretName: {{ .Values.configSecretName | quote }}
+            items:
+              - key: config.yaml
+                path: config.yaml
