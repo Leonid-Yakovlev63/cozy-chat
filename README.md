@@ -23,7 +23,7 @@ docker compose up -d --wait mongodb
 ### Minikube
 
 ```bash
-minikube start --memory=8192 --cpus=4
+minikube start --cni=calico --memory=8192 --cpus=4
 ```
 
 ```bash
