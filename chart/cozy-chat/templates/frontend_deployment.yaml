@@ -17,7 +17,7 @@ spec:
           image: {{ .Values.images.frontend | quote }}
           env:
             - name: BACKEND_URL
-              value: {{ printf "http://%s-svc:8080" .Values.name | quote }}
+              value: {{ printf "http://%s-backend-svc:8080" .Values.name | quote }}
           ports:
             - containerPort: 80
           readinessProbe:

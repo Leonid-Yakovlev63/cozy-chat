@@ -6,7 +6,7 @@ metadata:
 spec:
   type: ClusterIP
   selector:
-    app: {{ printf "%s-backend" .Values.name | quote }}
+    app: {{ .Values.name | quote }}
   ports:
     - protocol: TCP
       port: 8080
