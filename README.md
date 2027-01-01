@@ -95,7 +95,15 @@ minikube -p minikube image load cozy-chat:4
 ```
 
 ```bash
-helm install cozy-chat ./cozy-chat --values ./cozy-chat/values.yaml
+docker build -t cozy-chat-frontend:1 frontend
+```
+
+```bash
+minikube -p minikube image load cozy-chat-frontend:1
+```
+
+```bash
+helm install cozy-chat ./chart/cozy-chat --values ./chart/cozy-chat/values.yaml
 ```
 
 ```bash
