@@ -1,0 +1,11 @@
+services:
+  mongodb:
+    networks:
+      default:
+      minikube:
+        aliases:
+          - cozy-chat-mongodb
+
+networks:
+  minikube:
+    external: true
