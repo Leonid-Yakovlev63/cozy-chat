@@ -2,3 +2,4 @@ name: cozy-chat
 configSecretName: cozy-chat-config
 images:
   backend: docker.io/library/cozy-chat:4
+  frontend: docker.io/library/cozy-chat-frontend:1

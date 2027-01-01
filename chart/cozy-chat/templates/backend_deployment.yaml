@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: {{ printf "%s-dp" .Values.name | quote }}
+  name: {{ printf "%s-backend-dp" .Values.name | quote }}
   namespace: {{ printf "%s-ns" .Values.name | quote }}
 spec:
   selector:
