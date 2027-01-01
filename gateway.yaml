@@ -1,0 +1,32 @@
+apiVersion: gateway.kgateway.dev/v1alpha1
+kind: GatewayParameters
+metadata:
+  name: shared-gateway
+  namespace: kgateway-system
+spec:
+  kube:
+    serviceOverlay:
+      spec:
+        externalIPs:
+          - "192.168.49.2"
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: shared-gateway
+  namespace: kgateway-system
+spec:
+  gatewayClassName: kgateway
+  infrastructure:
+    parametersRef:
+      group: gateway.kgateway.dev
+      kind: GatewayParameters
+      name: shared-gateway
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      hostname: "app.local"
+      allowedRoutes:
+        namespaces:
+          from: All
