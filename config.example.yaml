@@ -1,0 +1,8 @@
+jwt_secret: ""
+message_encryption_key: ""
+
+mongodb:
+  host: localhost
+  port: 27017
+  user: cozy_chat
+  password: ""
