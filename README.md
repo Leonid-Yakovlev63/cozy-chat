@@ -22,14 +22,6 @@ docker compose up -d --wait mongodb
 
 ### Minikube
 
-```bash
-minikube start --memory=8192 --cpus=4
-```
-
-```bash
-minikube addons enable dashboard
-```
-
 #### Установка GatewayAPI
 
 ##### Версии
