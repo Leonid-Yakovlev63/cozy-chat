@@ -1,2 +1,5 @@
 .env
 TODO.md
+
+.local-config/
+config.yaml
