@@ -1,7 +1,7 @@
 import {
   type ChangeEvent,
   type FormEvent,
-  type KeyboardEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
   useCallback,
   useEffect,
   useRef,
@@ -121,7 +121,7 @@ export function AdminNewsPage() {
     queueMicrotask(() => rememberSelection())
   }
 
-  function onContentKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+  function onContentKeyDown(event: ReactKeyboardEvent<HTMLTextAreaElement>) {
     if (event.key === 'Tab' && !event.shiftKey) {
       event.preventDefault()
       insertAtSelection('\t')
